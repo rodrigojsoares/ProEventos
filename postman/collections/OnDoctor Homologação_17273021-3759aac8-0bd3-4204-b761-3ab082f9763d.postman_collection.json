@@ -1,0 +1,132 @@
+{
+  "info": {
+    "_postman_id": "3759aac8-0bd3-4204-b761-3ab082f9763d",
+    "name": "OnDoctor Homologação",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "UsuarioEmpresa",
+      "id": "8b961b90-8a7a-4959-9ca1-2f61da670652",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvbmFtZSI6IjcwOTIiLCJMb2dhZG8iOiIyOS8wOC8yMDI1IiwiaWQiOiI0MjA3NzIiLCJpZEVtcHJlc2EiOiI1NTIxIiwibWF0cml6IjoiVHJ1ZSIsImlkRW1wcmVzYU1hdHJpeiI6IjU1MjEiLCJlbWFpbCI6Imdsb2JhbHRlY0BvbmRvY3Rvci5hcHAiLCJub21lIjoiT25Eb2N0b3IiLCJ0aXBvIjoiUHJvZmlzc2lvbmFsIiwidG9rZW4iOiI1MTkyOTk2ZmIwZDlhMzk1NTg2OGUwYWRjNzkyMWUwMCIsInNpZ2lsbyI6ImZhbHNlIiwiYXNzaW5hdHVyYVF1YWxpZmljYWRhIjoiZmFsc2UiLCJsb2dvSW1hZ2VtIjoiIiwiZW1wcmVzYXMiOiI1NTIxIiwiYWdlbmRhQ2FsbENlbnRlciI6IlRydWUiLCJjaGF0SW50ZXJubyI6ImZhbHNlIiwiZXhwIjoxNzU2NTE3ODA3LCJpc3MiOiJjbGluaWNhLmFzIiwiYXVkIjoiYWxsIn0.NPNPCrda42eEnFJ_HThof2XXOC_MQevFkLq_5OsAxNc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://hom-api.ondev.com.br/v1/usuario/empresa/5521/usuario/420802",
+          "protocol": "https",
+          "host": [
+            "hom-api",
+            "ondev",
+            "com",
+            "br"
+          ],
+          "path": [
+            "v1",
+            "usuario",
+            "empresa",
+            "5521",
+            "usuario",
+            "420802"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UsuarioEmpresa Alteração",
+      "id": "acad4a71-e9e9-4f7c-947c-39a588b12395",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvbmFtZSI6IjcwOTIiLCJMb2dhZG8iOiIyOS8wOC8yMDI1IiwiaWQiOiI0MjA3NzIiLCJpZEVtcHJlc2EiOiI1NTIxIiwibWF0cml6IjoiVHJ1ZSIsImlkRW1wcmVzYU1hdHJpeiI6IjU1MjEiLCJlbWFpbCI6Imdsb2JhbHRlY0BvbmRvY3Rvci5hcHAiLCJub21lIjoiT25Eb2N0b3IiLCJ0aXBvIjoiUHJvZmlzc2lvbmFsIiwidG9rZW4iOiI1MTkyOTk2ZmIwZDlhMzk1NTg2OGUwYWRjNzkyMWUwMCIsInNpZ2lsbyI6ImZhbHNlIiwiYXNzaW5hdHVyYVF1YWxpZmljYWRhIjoiZmFsc2UiLCJsb2dvSW1hZ2VtIjoiIiwiZW1wcmVzYXMiOiI1NTIxIiwiYWdlbmRhQ2FsbENlbnRlciI6IlRydWUiLCJjaGF0SW50ZXJubyI6ImZhbHNlIiwiZXhwIjoxNzU2NTE3ODA3LCJpc3MiOiJjbGluaWNhLmFzIiwiYXVkIjoiYWxsIn0.NPNPCrda42eEnFJ_HThof2XXOC_MQevFkLq_5OsAxNc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"043051e0b5271268a984502ff7ade680\",\r\n    \"tipo\": \"Profissional\",\r\n    \"sexo\": \"M\",\r\n    \"estadoCivil\": \"Solteiro\",\r\n    \"admissao\": null,\r\n    \"demissao\": null,\r\n    \"idBanco\": 1,\r\n    \"agencia\": \"\",\r\n    \"conta\": \"\",\r\n    \"pix\": \"\",\r\n    \"especialidade\": \"\",\r\n    \"duracaoAtendimento\": \"00:15:00\",\r\n    \"visualizacao\": \"Semana\",\r\n    \"mensagemAgenda\": null,\r\n    \"cartaoSus\": \"\",\r\n    \"comissao\": 100.0000,\r\n    \"googleCalendarAccessToken\": null,\r\n    \"googleCalendarRefreshToken\": null,\r\n    \"googleCalendarEmail\": null,\r\n    \"percentualDesconto\": 100.00,\r\n    \"percentualDescontoRecebimento\": 100.00,\r\n    \"profissionalConselhoUf\": \"\",\r\n    \"profissionalConselhoNumero\": \"\",\r\n    \"profissionalRqeNumero\": \"\",\r\n    \"profissionalConselho\": null,\r\n    \"idEspecialidade\": null,\r\n    \"tipoComissao\": \"RECEBIMENTO\",\r\n    \"tutorial\": \"\",\r\n    \"sigilo\": false,\r\n    \"emailConfirmado\": true,\r\n    \"assinaturaQualificada\": false,\r\n    \"carimboImagem\": null,\r\n    \"agenda\": true,\r\n    \"agendaRestrita\": true,\r\n    \"linkTeleconsulta\": \"\",\r\n    \"sigiloUsuarios\": \"\",\r\n    \"cnes\": \"\",\r\n    \"chatInterno\": true,\r\n    \"senha\": null,\r\n    \"senhaNova\": null,\r\n    \"quantidadeUsuario\": null,\r\n    \"externalLoginProvider\": null,\r\n    \"externalLoginAccessToken\": null,\r\n    \"externalLoginIdToken\": null,\r\n    \"utm\": null,\r\n    \"id\": 420802,\r\n    \"idEmpresa\": 5521,\r\n    \"usuario\": true,\r\n    \"nome\": \"GlobalTec\",\r\n    \"fantasia\": \"\",\r\n    \"cnpjCpf\": \"\",\r\n    \"ieRg\": \"\",\r\n    \"nascimento\": null,\r\n    \"cep\": \"\",\r\n    \"endereco\": \"\",\r\n    \"numero\": \"\",\r\n    \"complemento\": \"\",\r\n    \"bairro\": \"\",\r\n    \"idCidade\": 4606,\r\n    \"telefone\": \"\",\r\n    \"celular\": \"\",\r\n    \"email\": \"telesaude@global.tec.br\",\r\n    \"logoImagem\": null,\r\n    \"observacao\": \"\",\r\n    \"inativo\": false,\r\n    \"idSysAnt\": null,\r\n    \"maeNome\": null,\r\n    \"paiNome\": null,\r\n    \"empresas\": null\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://hom-api.ondev.com.br/v1/usuario/420802/empresa/5521",
+          "protocol": "https",
+          "host": [
+            "hom-api",
+            "ondev",
+            "com",
+            "br"
+          ],
+          "path": [
+            "v1",
+            "usuario",
+            "420802",
+            "empresa",
+            "5521"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Prontuario Historico",
+      "id": "dbf74e53-6630-4260-9b1b-df035cabfbd4",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://hom-api.ondoctor.app/v1/historicoCliente/cliente/420809/origem/EVOLUCAO,DOCUMENTO,PRESCRICAO,PRESCRICAO%20-%20CONTROLADO,PRESCRICAO%20LME,PRESCRICAO%20-%20OCULOS,EXAME,ANAMNESE,ANEXO,TRATAMENTO/dtIni/2000-01-01/dtFim/2050-12-31/status/ativo",
+          "protocol": "https",
+          "host": [
+            "hom-api",
+            "ondoctor",
+            "app"
+          ],
+          "path": [
+            "v1",
+            "historicoCliente",
+            "cliente",
+            "420809",
+            "origem",
+            "EVOLUCAO,DOCUMENTO,PRESCRICAO,PRESCRICAO%20-%20CONTROLADO,PRESCRICAO%20LME,PRESCRICAO%20-%20OCULOS,EXAME,ANAMNESE,ANEXO,TRATAMENTO",
+            "dtIni",
+            "2000-01-01",
+            "dtFim",
+            "2050-12-31",
+            "status",
+            "ativo"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

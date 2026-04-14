@@ -1,0 +1,139 @@
+{
+  "info": {
+    "_postman_id": "7fac84a0-ba0d-4861-98e9-9656801b25cd",
+    "name": "Teste",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "ListaClientes",
+      "id": "9eaaa2d1-1640-43a6-bb07-f16501d56073",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:59692/api/Clientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "59692",
+          "path": [
+            "api",
+            "Clientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AddCliente",
+      "id": "dc87d47d-974c-4468-83ae-23e8d6cb2254",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"Id\":\"31\", \n \"Nome\":\"Teste\", \n \"Celular\":\"(69)9 9223-9891\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:59692/api/Clientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "59692",
+          "path": [
+            "api",
+            "Clientes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AlterarCliente",
+      "id": "8832220e-86cd-462c-86d9-cfabf6dbb055",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"Id\":\"2\", \n \"Nome\":\"Sophia Emanuelly do Nascimento Soares\", \n \"Celular\":\"69000000\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:59692/api/Clientes/31",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "59692",
+          "path": [
+            "api",
+            "Clientes",
+            "31"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DeleteCliente",
+      "id": "2ef9053a-e6b0-4d45-b61f-88fa4eade7ea",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"Id\":\"4\", \n \"Nome\":\"Sophia Emanuelly\", \n \"Celular\":\"69000000\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:59692/api/Clientes/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "59692",
+          "path": [
+            "api",
+            "Clientes",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

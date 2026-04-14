@@ -1,0 +1,214 @@
+{
+  "info": {
+    "_postman_id": "ab2241b9-7d18-4f5b-a2cc-9213935fa359",
+    "name": "OnDoctor - ApiCliente - GlobalTec",
+    "description": "Adiciona horário na agenda do OnDoctor",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auto-Agendamento",
+      "item": [
+        {
+          "name": "Agenda/grade",
+          "id": "385503e7-d591-427d-8028-3e08a4901cbf",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "globaltec",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "2",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"recurso\": \"agenda\",\r\n    \"empresa\": 2,\r\n    \"profissional\": 699445,\r\n    \"procedimento\": 244,\r\n    \"dataini\": \"2025-05-03\",\r\n    \"datafim\": \"2025-05-03\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{ondoctor_api_url}}/webhook-test/ondoctor",
+              "protocol": "https",
+              "host": [
+                "{{ondoctor_api_url}}"
+              ],
+              "path": [
+                "webhook-test",
+                "ondoctor"
+              ]
+            },
+            "description": "Pega Horários Disponíveis"
+          },
+          "response": []
+        },
+        {
+          "name": "Agenda/graderesumo",
+          "id": "ac301807-1d2a-4b89-81e3-0f5a8cbbbad1",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "globaltec",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "2",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"recurso\": \"agenda\",\r\n    \"empresa\": 2,\r\n    \"profissional\": 699445,\r\n    \"procedimento\": 244,\r\n    \"dataini\": \"2025-05-03\",\r\n    \"datafim\": \"2025-05-03\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{ondoctor_api_url}}/webhook-test/ondoctor",
+              "protocol": "https",
+              "host": [
+                "{{ondoctor_api_url}}"
+              ],
+              "path": [
+                "webhook-test",
+                "ondoctor"
+              ]
+            },
+            "description": "Pega Horários Disponíveis"
+          },
+          "response": []
+        },
+        {
+          "name": "PesquisaCliente",
+          "id": "01b156aa-51fa-4e00-8182-cc28a9477a9a",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{ondoctor_api_url}}/api/v1/autoAgendamento/cliente/empresa/{{empresa}}/cpf/:cpf",
+              "protocol": "https",
+              "host": [
+                "{{ondoctor_api_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "autoAgendamento",
+                "cliente",
+                "empresa",
+                "{{empresa}}",
+                "cpf",
+                ":cpf"
+              ],
+              "variable": [
+                {
+                  "id": "69e75187-1527-4177-8961-c622a9699e4e",
+                  "key": "cpf",
+                  "value": "066.962.452-78 "
+                }
+              ]
+            },
+            "description": "Pesquisa Cliente por CPF"
+          },
+          "response": []
+        },
+        {
+          "name": "AutoAgendamento",
+          "id": "02405af1-9c01-4d76-be34-c4bfd489c497",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 0,\r\n    \"idEmpresa\": {{empresa}},\r\n    \"idUsuario\": 699445,\r\n    \"idProfissional\": 699445,\r\n    \"idCliente\": 404826,\r\n    \"idSala\": null,\r\n    \"idConvenio\": 5,\r\n    \"idAgendaTipo\": 55954,\r\n    \"idProcedimento\": 244,\r\n    \"valor\": 100,\r\n    \"situacao\": \"Confirmar\",\r\n    \"clienteNome\": \"Renan Godoy Silva\",\r\n    \"estrangeiro\": false,\r\n    \"clienteCelular\": \"(69)98415-9967\",\r\n    \"clienteCpf\": \"066.962.452-78\",\r\n    \"data\": \"2025-05-02\",\r\n    \"horarioIni\": \"09:30:00\",\r\n    \"horarioFim\": \"10:00:00\",\r\n    \"observacao\": \"asaddadsasdasdsad\",\r\n    \"primeiro\": true,\r\n    \"autoAgendamento\": true,\r\n    \"tipo\": \"presencial\",\r\n    \"permissaoTermo\": true,\r\n    \"pagarAgora\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://{{ondoctor_api_url}}/api/v1/autoAgendamento",
+              "protocol": "https",
+              "host": [
+                "{{ondoctor_api_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "autoAgendamento"
+              ]
+            },
+            "description": "Efetua o Agendamento"
+          },
+          "response": []
+        }
+      ],
+      "id": "4dc9e1fe-2e91-4579-99f0-88ae25e93787"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ],
+        "id": "73e55c6a-a564-48ae-8655-b7b591c3884c"
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ],
+        "id": "830b50dc-f8b5-42a1-867b-e76a39375299"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "empresa",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
