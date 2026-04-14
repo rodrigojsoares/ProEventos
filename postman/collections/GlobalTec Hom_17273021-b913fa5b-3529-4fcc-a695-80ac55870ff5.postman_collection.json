@@ -1,0 +1,132 @@
+{
+  "info": {
+    "_postman_id": "b913fa5b-3529-4fcc-a695-80ac55870ff5",
+    "name": "GlobalTec Hom",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "id": "9ff02558-721c-4dd6-b3eb-453ce287d74b",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "https://hom-api.ondoctor.app/v1/Integracao/agendas/profissional/0/dias-disponiveis?idProcedimento=60870&ini=2025-09-12&fim=2025-10-30",
+      "id": "9b60dc31-f258-4cb2-babc-0c0f65611a6e",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/plain"
+          },
+          {
+            "key": "client_id",
+            "value": "Vl4tZAwqpfxYXZjk"
+          },
+          {
+            "key": "X-API-KEY",
+            "value": "oNfTGr7sXvJSzxltvvSTOtpllWbA45nV"
+          },
+          {
+            "key": "Cookie",
+            "value": "ARRAffinity=4d6abc45d65ed50a45c576dbfab617eb86167d405a02a3a1c1ef0e01b9ab6f94; ARRAffinitySameSite=4d6abc45d65ed50a45c576dbfab617eb86167d405a02a3a1c1ef0e01b9ab6f94"
+          }
+        ],
+        "url": {
+          "raw": "https://hom-api.ondoctor.app/v1/Integracao/agendas/",
+          "protocol": "https",
+          "host": [
+            "hom-api",
+            "ondoctor",
+            "app"
+          ],
+          "path": [
+            "v1",
+            "Integracao",
+            "agendas",
+            ""
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'https://hom-api.ondoctor.app/v1/Integracao/agendas/profissional/0/dias-disponiveis?idProcedimento=60870&ini=2025-09-12&fim=2025-10-30' \\\n--header 'Accept: text/plain' \\\n--header 'client_id: Vl4tZAwqpfxYXZjk' \\\n--header 'X-API-KEY: 13ueOmMqYQmJiCzMA66FtgdWtrolSJmZ' \\\n--header 'Cookie: ARRAffinity=4d6abc45d65ed50a45c576dbfab617eb86167d405a02a3a1c1ef0e01b9ab6f94; ARRAffinitySameSite=4d6abc45d65ed50a45c576dbfab617eb86167d405a02a3a1c1ef0e01b9ab6f94'"
+      },
+      "response": []
+    },
+    {
+      "name": "dias-disponiveis",
+      "id": "6782f74d-dd92-4c24-953e-0ac2c57ccdc1",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "text/plain"
+          },
+          {
+            "key": "CLIENT_ID",
+            "value": "Vl4tZAwqpfxYXZjk"
+          },
+          {
+            "key": "X-API-KEY",
+            "value": "oNfTGr7sXvJSzxltvvSTOtpllWbA45nV"
+          }
+        ],
+        "url": {
+          "raw": "https://hom-api.ondoctor.app/v1/Integracao/agendas/profissional/0/dias-disponiveis?ini=2026-03-16&fim=2026-03-30&idProcedimentos=60874",
+          "protocol": "https",
+          "host": [
+            "hom-api",
+            "ondoctor",
+            "app"
+          ],
+          "path": [
+            "v1",
+            "Integracao",
+            "agendas",
+            "profissional",
+            "0",
+            "dias-disponiveis"
+          ],
+          "query": [
+            {
+              "key": "ini",
+              "value": "2026-03-16"
+            },
+            {
+              "key": "fim",
+              "value": "2026-03-30"
+            },
+            {
+              "key": "idConvenios",
+              "value": "0",
+              "disabled": true
+            },
+            {
+              "key": "idProcedimentos",
+              "value": "60874"
+            },
+            {
+              "key": "idEspecialidades",
+              "value": "0",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

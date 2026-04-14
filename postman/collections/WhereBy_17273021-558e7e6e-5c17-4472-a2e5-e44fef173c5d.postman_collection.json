@@ -1,0 +1,144 @@
+{
+  "info": {
+    "_postman_id": "558e7e6e-5c17-4472-a2e5-e44fef173c5d",
+    "name": "WhereBy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "LoginToken",
+      "id": "0849a068-cb53-499e-a396-58f403f39af9",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "YzUwZjk0ZjgtNDg5ZC00Zjg0LWI2OTMtODRhMzMxNjM5ZTQ5OmIzNjNiZTI0NDQwZjhjNjgxZDVjNTMzODg4NDljY2JkMDk0ZGJmODMyYWFkZWQyNjY2ZGU5YWM1MGQ3YWFmYTU=",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"rodrigo@ondoctor.app\",\r\n  \"code\": \"698504\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.appearin.net/device/id-tokens",
+          "protocol": "https",
+          "host": [
+            "api",
+            "appearin",
+            "net"
+          ],
+          "path": [
+            "device",
+            "id-tokens"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GerarSalaFlexOPTIONS",
+      "id": "48a9da2c-b95f-4471-8d76-3d87db3847b7",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "698504",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "rodrigo@ondoctor.app",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "OPTIONS",
+        "header": [],
+        "url": {
+          "raw": "https://api.appearin.net/organizations/177904/meetings",
+          "protocol": "https",
+          "host": [
+            "api",
+            "appearin",
+            "net"
+          ],
+          "path": [
+            "organizations",
+            "177904",
+            "meetings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GerarSalaFlex",
+      "id": "d83dd48b-e2d3-4b2f-9b40-403dd81ec427",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "698504",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "rodrigo@ondoctor.app",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"endDate\": \"2031-01-01T00:00:00.000Z\",\r\n  \"isLocked\": true,\r\n  \"recording\": {\r\n    \"destination\": null,\r\n    \"startTrigger\": \"none\",\r\n    \"type\": null\r\n  },\r\n  \"roomName\": \"/raquel-Neves-chepansk\",\r\n  \"roomMode\": \"group\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.appearin.net/organizations/177904/meetings",
+          "protocol": "https",
+          "host": [
+            "api",
+            "appearin",
+            "net"
+          ],
+          "path": [
+            "organizations",
+            "177904",
+            "meetings"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

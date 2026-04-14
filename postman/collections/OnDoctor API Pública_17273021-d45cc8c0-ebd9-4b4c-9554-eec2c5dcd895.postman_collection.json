@@ -1,0 +1,50 @@
+{
+  "info": {
+    "_postman_id": "d45cc8c0-ebd9-4b4c-9554-eec2c5dcd895",
+    "name": "OnDoctor API Pública",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Prontuario",
+      "id": "2fbf25a4-d33b-41e3-802c-e2f1c42bc872",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "text/plain"
+          },
+          {
+            "key": "CLIENT_ID",
+            "value": "qGq0ejNQInWjKRha"
+          },
+          {
+            "key": "X-API-KEY",
+            "value": "eRcKRxHxVBXY7JaZia3vpHzjtiqgmqXJ"
+          }
+        ],
+        "url": {
+          "raw": "https://api.ondoctor.app/v1/Integracao/prontuarios/cliente/1292206",
+          "protocol": "https",
+          "host": [
+            "api",
+            "ondoctor",
+            "app"
+          ],
+          "path": [
+            "v1",
+            "Integracao",
+            "prontuarios",
+            "cliente",
+            "1292206"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

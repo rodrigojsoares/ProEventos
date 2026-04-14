@@ -1,0 +1,29 @@
+{
+  "workspace": {
+    "id": "24aab715-7d41-4413-8a11-f80d76abf391"
+  },
+  "entities": {
+    "collections": [
+      "../postman/collections/CrediSis_17273021-2156d912-ce63-4b16-8eaf-211269ebf612.postman_collection.json",
+      "../postman/collections/OnDoctor Homologação_17273021-3759aac8-0bd3-4204-b761-3ab082f9763d.postman_collection.json",
+      "../postman/collections/ProEventos_17273021-445f2cef-9dcb-4b09-93d2-45ea636f53d2.postman_collection.json",
+      "../postman/collections/WhereBy_17273021-558e7e6e-5c17-4472-a2e5-e44fef173c5d.postman_collection.json",
+      "../postman/collections/OnDoctor - Relatórios_17273021-7cc92144-78af-4346-915a-af9a85e4e31f.postman_collection.json",
+      "../postman/collections/Teste_17273021-7fac84a0-ba0d-4861-98e9-9656801b25cd.postman_collection.json",
+      "../postman/collections/CIOP PVH_17273021-a4f594e1-6d58-4263-8764-395af508a381.postman_collection.json",
+      "../postman/collections/OnDoctor - ApiCliente - GlobalTec_17273021-ab2241b9-7d18-4f5b-a2cc-9213935fa359.postman_collection.json",
+      "../postman/collections/GlobalTec Hom_17273021-b913fa5b-3529-4fcc-a695-80ac55870ff5.postman_collection.json",
+      "../postman/collections/OnDoctor API Pública_17273021-d45cc8c0-ebd9-4b4c-9554-eec2c5dcd895.postman_collection.json",
+      "../postman/collections/Berno_17273021-d5602300-95a3-4dab-badb-4a2cf5efdfc8.postman_collection.json",
+      "../postman/collections/Postman Echo_17273021-f695cab7-6878-eb55-7943-ad88e1ccfd65.postman_collection.json",
+      "../postman/collections/OnDoctor_17273021-fa8cec75-25a1-4622-8519-5c7ae9dd72dd.postman_collection.json"
+    ],
+    "environments": [
+      "../postman/environments/Token_17273021-390e706e-37f0-460b-adc2-816eaa91c707.postman_environment.json",
+      "../postman/environments/Produtos Reall_17273021-2c9cf7f9-3809-4387-8bd9-676ef8988128.postman_environment.json"
+    ],
+    "specs": [],
+    "flows": [],
+    "globals": []
+  }
+}

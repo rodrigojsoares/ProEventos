@@ -1,0 +1,659 @@
+{
+  "info": {
+    "_postman_id": "a4f594e1-6d58-4263-8764-395af508a381",
+    "name": "CIOP PVH",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "buscarBoleto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "83fd4313-9a8f-4eae-87e9-43db904b2594",
+            "exec": [
+              "if (pm.response) {\r",
+              "    try {\r",
+              "        const responseText = pm.response.text();\r",
+              "        const jsonData = xml2Json(responseText);\r",
+              "        const base64Data = jsonData[\"SOAP-ENV:Envelope\"][\"SOAP-ENV:Body\"][\"ns1:buscarBoletoResponse\"][\"boleto\"][\"boleto\"];\r",
+              "        const dadosTitulo = jsonData[\"SOAP-ENV:Envelope\"][\"SOAP-ENV:Body\"][\"ns1:buscarBoletoResponse\"][\"boleto\"][\"titulos\"][\"item\"];\r",
+              "\r",
+              "        if (base64Data && dadosTitulo) {\r",
+              "            const linkBase64 = \"data:application/pdf;base64,\" + base64Data;\r",
+              "            \r",
+              "            var template = `\r",
+              "                <div style=\"padding: 20px; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f6; color: #333;\">\r",
+              "                    <h2 style=\"color: #27ae60; text-align: center;\">Detalhes do Boleto</h2>\r",
+              "                    \r",
+              "                    <div style=\"background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px;\">\r",
+              "                        <p><strong>Nosso Número:</strong> ${dadosTitulo.nossonumero}</p>\r",
+              "                        <p><strong>Valor:</strong> R$ ${dadosTitulo.valor}</p>\r",
+              "                        <p><strong>Vencimento:</strong> ${dadosTitulo.dataVencimento}</p>\r",
+              "                        \r",
+              "                        <div style=\"margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;\">\r",
+              "                            <strong>Linha Digitável:</strong><br>\r",
+              "                            <code id=\"linha-digitavel\" style=\"display:block; background:#f9f9f9; padding:8px; margin:5px 0; font-size:12px; word-break:break-all; border:1px solid #ddd;\">${dadosTitulo.linhaDigitavel}</code>\r",
+              "                            <button onclick=\"copyText('linha-digitavel')\" style=\"cursor:pointer; background:#3498db; color:white; border:none; padding:5px 10px; border-radius:3px; font-size:11px;\">📋 Copiar Linha</button>\r",
+              "                        </div>\r",
+              "                    </div>\r",
+              "\r",
+              "                    <div id=\"pix-container\" style=\"background: #e8f5e9; padding: 15px; border-radius: 8px; border: 1px solid #27ae60; text-align: center; margin-bottom: 20px;\">\r",
+              "                        <strong style=\"display: block; margin-bottom: 10px; color: #1b5e20;\">PIX - QR CODE E COPIA E COLA</strong>\r",
+              "                        <div id=\"loading-pix\" style=\"font-size: 13px; color: #666;\">Processando QR Code do PDF...</div>\r",
+              "                        \r",
+              "                        <div id=\"qr-image-area\" style=\"margin-bottom: 15px; display:none;\">\r",
+              "                            <canvas id=\"canvas-qr\" style=\"border: 5px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2);\"></canvas>\r",
+              "                        </div>\r",
+              "\r",
+              "                        <code id=\"pix-code\" style=\"display:none; background:#fff; padding:10px; display:block; word-break:break-all; border: 1px solid #ccc; font-size: 12px; text-align: left;\"></code>\r",
+              "                        <button id=\"btn-copy-pix\" style=\"display:none; width: 100%; margin-top: 10px; padding: 10px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;\">📋 Copiar Código PIX</button>\r",
+              "                    </div>\r",
+              "\r",
+              "                    <div style=\"text-align: center; margin-bottom: 20px;\">\r",
+              "                        <a href=\"${linkBase64}\" download=\"Boleto_CrediSIS_${dadosTitulo.nossonumero}.pdf\" style=\"text-decoration: none; color: white; background:#3498db; font-weight: bold; padding: 10px 20px; border-radius: 5px; display: inline-block;\">📥 Baixar Boleto PDF</a>\r",
+              "                        \r",
+              "                        <div style=\"margin-top: 15px;\">\r",
+              "                            <label style=\"font-size: 12px; color: #666; display:block; margin-bottom:5px;\">Link para visualizar no navegador:</label>\r",
+              "                            <textarea id=\"base64-link\" readonly style=\"width:100%; height:40px; font-size: 10px; color:#888; border:1px solid #ddd; padding:5px;\">${linkBase64}</textarea>\r",
+              "                            <button onclick=\"copyText('base64-link')\" style=\"margin-top:5px; cursor:pointer; background:#95a5a6; color:white; border:none; padding:5px 10px; border-radius:3px; font-size:11px;\">📋 Copiar Link de Visualização</button>\r",
+              "                        </div>\r",
+              "                    </div>\r",
+              "                </div>\r",
+              "\r",
+              "                <script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js\"></script>\r",
+              "                <script src=\"https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js\"></script>\r",
+              "\r",
+              "                <script>\r",
+              "                    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';\r",
+              "\r",
+              "                    function copyText(id) {\r",
+              "                        const element = document.getElementById(id);\r",
+              "                        const text = element.tagName === 'TEXTAREA' ? element.value : element.innerText;\r",
+              "                        navigator.clipboard.writeText(text).then(() => alert('Copiado!'));\r",
+              "                    }\r",
+              "\r",
+              "                    async function extrairEExibirPix() {\r",
+              "                        const loadingPix = document.getElementById('loading-pix');\r",
+              "                        const qrImageArea = document.getElementById('qr-image-area');\r",
+              "                        const canvasQr = document.getElementById('canvas-qr');\r",
+              "                        const pixCode = document.getElementById('pix-code');\r",
+              "                        const btnCopy = document.getElementById('btn-copy-pix');\r",
+              "\r",
+              "                        try {\r",
+              "                            const pdfData = atob(\"${base64Data}\");\r",
+              "                            const loadingTask = pdfjsLib.getDocument({ data: pdfData });\r",
+              "                            const pdf = await loadingTask.promise;\r",
+              "                            const page = await pdf.getPage(1);\r",
+              "                            \r",
+              "                            const viewport = page.getViewport({ scale: 2.0 });\r",
+              "                            const canvas = document.createElement('canvas');\r",
+              "                            const context = canvas.getContext('2d');\r",
+              "                            canvas.height = viewport.height;\r",
+              "                            canvas.width = viewport.width;\r",
+              "\r",
+              "                            await page.render({ canvasContext: context, viewport: viewport }).promise;\r",
+              "\r",
+              "                            const imageData = context.getImageData(0, 0, canvas.width, canvas.height);\r",
+              "                            const code = jsQR(imageData.data, imageData.width, imageData.height);\r",
+              "\r",
+              "                            if (code) {\r",
+              "                                loadingPix.style.display = 'none';\r",
+              "                                pixCode.innerText = code.data;\r",
+              "                                pixCode.style.display = 'block';\r",
+              "                                btnCopy.style.display = 'block';\r",
+              "\r",
+              "                                const ctxQr = canvasQr.getContext('2d');\r",
+              "                                const loc = code.location;\r",
+              "                                const padding = 10;\r",
+              "                                const width = (loc.topRightCorner.x - loc.topLeftCorner.x) + (padding * 2);\r",
+              "                                const height = (loc.bottomLeftCorner.y - loc.topLeftCorner.y) + (padding * 2);\r",
+              "                                canvasQr.width = width;\r",
+              "                                canvasQr.height = height;\r",
+              "                                ctxQr.drawImage(canvas, loc.topLeftCorner.x - padding, loc.topLeftCorner.y - padding, width, height, 0, 0, width, height);\r",
+              "                                qrImageArea.style.display = 'block';\r",
+              "\r",
+              "                                btnCopy.onclick = () => {\r",
+              "                                    navigator.clipboard.writeText(code.data);\r",
+              "                                    alert('Código PIX copiado!');\r",
+              "                                };\r",
+              "                            } else {\r",
+              "                                loadingPix.innerText = \"QR Code não detectado na página 1.\";\r",
+              "                            }\r",
+              "                        } catch (err) {\r",
+              "                            loadingPix.innerText = \"Erro ao processar: \" + err.message;\r",
+              "                        }\r",
+              "                    }\r",
+              "\r",
+              "                    extrairEExibirPix();\r",
+              "                </script>\r",
+              "            `;\r",
+              "            pm.visualizer.set(template);\r",
+              "        }\r",
+              "    } catch (e) { console.error(\"Erro no script Postman:\", e); }\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "c9db4f81-dcf8-4869-bf97-2915f9e0eb87",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "64bf06b8-f96e-4241-a2b0-5c7bdefef7cb",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8"
+          },
+          {
+            "key": "SOAPAction",
+            "value": "\"buscarBoleto\""
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" \n                  xmlns:urn=\"urn:CredisisBoletoInterface\" \n                  xmlns:urn1=\"urn:CredisisBoletoInterface-CredisisWebService\">\n   <soapenv:Header>\n      <urn:Chave>\n        <token>063a9f4ccfb2d980f4a066a358ad77fa554283dc716fb90aeb1b93b4f1152d3930cc0d387dfd3a135f3f618bcf7922ec19b7cca06b9cde27bfefd86582ec9b48</token>\n         <convenio>13231</convenio>\n      </urn:Chave>\n   </soapenv:Header>\n   <soapenv:Body>\n      <urn1:buscarBoleto>\n         <boleto>\n            <idWeb>c3b55f513790ae1eca11b2201f9243ec5d1270d470ccb70d50e92633294463fd3afca09d23b409aa4d6750a870e0974bf47dd5cbbc0d825ec68f58a802273f2c</idWeb>\n            <grupoParcela>c7dc555b8ab37302ace55fd20df5b21d0e417b663e3dedbd9433b5bf5211c6145d4385c89dfbcf989ae6bfe0ee95bc72170a790db50747d61c1498ad21576200</grupoParcela>\n            <layout>carne</layout>\n            <formato>pdf</formato>\n         </boleto>\n      </urn1:buscarBoleto>\n   </soapenv:Body>\n</soapenv:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://credisiscobranca.com.br/ws",
+          "protocol": "https",
+          "host": [
+            "credisiscobranca",
+            "com",
+            "br"
+          ],
+          "path": [
+            "ws"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"https://credisiscobranca.com.br/v2/ws\" -H \"Content-Type: text/xml; charset=utf-8\" -H \"SOAPAction: \\\"buscarBoleto\\\"\" -d \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><soapenv:Envelope xmlns:soapenv=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\" xmlns:cred=\\\"urn:CredisisBoletoInterface\\\"><soapenv:Header/><soapenv:Body><cred:buscarBoleto><BoletoRequest><idWeb></idWeb><grupoParcela></grupoParcela><nossonumero></nossonumero><layout>default</layout><formato>pdf</formato></BoletoRequest></cred:buscarBoleto></soapenv:Body></soapenv:Envelope>\""
+      },
+      "response": [],
+      "isReusableReference": true,
+      "sourceRequestId": "17273021-f91b2063-87df-46d4-92da-d93f0fc89461",
+      "sourceCollection": "17273021-2156d912-ce63-4b16-8eaf-211269ebf612",
+      "sourceFolder": null,
+      "overrides": null
+    },
+    {
+      "name": "buscarBoletos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "de11c555-19f1-4193-80ae-0e81dc820a87",
+            "exec": [
+              "if (pm.response) {\r",
+              "    try {\r",
+              "        const responseText = pm.response.text();\r",
+              "        const jsonData = xml2Json(responseText);\r",
+              "        \r",
+              "        let titulosRaiz = jsonData[\"SOAP-ENV:Envelope\"][\"SOAP-ENV:Body\"][\"ns1:buscarBoletosResponse\"][\"boleto\"][\"titulos\"];\r",
+              "        \r",
+              "        if (titulosRaiz && titulosRaiz.item) {\r",
+              "            let lista = Array.isArray(titulosRaiz.item) ? titulosRaiz.item : [titulosRaiz.item];\r",
+              "            \r",
+              "            // Função para formatar moeda brasileira\r",
+              "            const formatarMoeda = (valor) => {\r",
+              "                return new Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });\r",
+              "            };\r",
+              "\r",
+              "            var rows = lista.map((item, index) => {\r",
+              "                const valorFormatado = formatarMoeda(item.valor);\r",
+              "                const pdfBase64 = jsonData[\"SOAP-ENV:Envelope\"][\"SOAP-ENV:Body\"][\"ns1:buscarBoletosResponse\"][\"boleto\"][\"boleto\"] || \"\";\r",
+              "                \r",
+              "                return `\r",
+              "                    <tr style=\"border-bottom: 1px solid #eee;\">\r",
+              "                        <td style=\"padding: 12px;\">${item.dataVencimento}</td>\r",
+              "                        <td style=\"padding: 12px; font-size: 13px;\"><strong>${item.pagador.nome}</strong></td>\r",
+              "                        <td style=\"padding: 12px;\">${item.nossonumero}</td>\r",
+              "                        <td style=\"padding: 12px; color: #e74c3c;\"><strong>${valorFormatado}</strong></td>\r",
+              "                        <td style=\"padding: 12px;\">\r",
+              "                            <button onclick=\"copiarPDF('${index}')\" style=\"cursor:pointer; background:#3498db; color:white; border:none; padding:6px 10px; border-radius:4px; font-size: 12px;\">\r",
+              "                                Copiar PDF\r",
+              "                            </button>\r",
+              "                            <textarea id=\"base64_${index}\" style=\"display:none;\">data:application/pdf;base64,${pdfBase64}</textarea>\r",
+              "                        </td>\r",
+              "                    </tr>`;\r",
+              "            }).join('');\r",
+              "\r",
+              "            var template = `\r",
+              "                <div style=\"padding: 20px; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f6;\">\r",
+              "                    <h2 style=\"color: #27ae60;\">Boletos Localizados (${lista.length})</h2>\r",
+              "                    <div style=\"overflow-x: auto;\">\r",
+              "                        <table style=\"width: 100%; background: white; border-collapse: collapse; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\">\r",
+              "                            <thead>\r",
+              "                                <tr style=\"background: #27ae60; color: white; text-align: left;\">\r",
+              "                                    <th style=\"padding: 12px;\">Vencimento</th>\r",
+              "                                    <th style=\"padding: 12px;\">Devedor / Pagador</th>\r",
+              "                                    <th style=\"padding: 12px;\">Nosso Número</th>\r",
+              "                                    <th style=\"padding: 12px;\">Valor</th>\r",
+              "                                    <th style=\"padding: 12px;\">Ação</th>\r",
+              "                                </tr>\r",
+              "                            </thead>\r",
+              "                            <tbody>${rows}</tbody>\r",
+              "                        </table>\r",
+              "                    </div>\r",
+              "                </div>\r",
+              "                <script>\r",
+              "                    function copiarPDF(idx) {\r",
+              "                        const copyText = document.getElementById('base64_' + idx);\r",
+              "                        const val = copyText.value;\r",
+              "                        \r",
+              "                        const el = document.createElement('textarea');\r",
+              "                        el.value = val;\r",
+              "                        document.body.appendChild(el);\r",
+              "                        el.select();\r",
+              "                        document.execCommand('copy');\r",
+              "                        document.body.removeChild(el);\r",
+              "                        \r",
+              "                        alert('Link do PDF copiado! Cole na barra de endereços do navegador.');\r",
+              "                    }\r",
+              "                </script>\r",
+              "            `;\r",
+              "            pm.visualizer.set(template);\r",
+              "        } else {\r",
+              "            pm.visualizer.set(\"<div style='padding:20px;'><h3>Nenhum boleto encontrado no período.</h3></div>\");\r",
+              "        }\r",
+              "    } catch (e) { \r",
+              "        console.error(\"Erro no processamento do Visualizer: \" + e.message); \r",
+              "    }\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "cbb81c39-f17c-4f06-9b88-648592b1aeae",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8"
+          },
+          {
+            "key": "SOAPAction",
+            "value": "\"buscarBoletos\""
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" \r\n                  xmlns:urn=\"urn:CredisisBoletoInterface\" \r\n                  xmlns:urn1=\"urn:CredisisBoletoInterface-CredisisWebService\">\r\n   <soapenv:Header>\r\n      <urn:Chave>\r\n         <token>063a9f4ccfb2d980f4a066a358ad77fa554283dc716fb90aeb1b93b4f1152d3930cc0d387dfd3a135f3f618bcf7922ec19b7cca06b9cde27bfefd86582ec9b48</token>\r\n         <convenio>13231</convenio>\r\n      </urn:Chave>\r\n   </soapenv:Header>\r\n   <soapenv:Body>\r\n      <urn1:buscarBoletos>\r\n         <boleto>\r\n            <periodo>\r\n               <inicio>2025-11-28</inicio>\r\n               <fim>2025-11-28</fim>\r\n               <tipo>credito</tipo>\r\n            </periodo>\r\n            </boleto>\r\n      </urn1:buscarBoletos>\r\n   </soapenv:Body>\r\n</soapenv:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://credisiscobranca.com.br/v2/ws",
+          "protocol": "https",
+          "host": [
+            "credisiscobranca",
+            "com",
+            "br"
+          ],
+          "path": [
+            "v2",
+            "ws"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"https://credisiscobranca.com.br/v2/ws\" -H \"Content-Type: text/xml; charset=utf-8\" -H \"SOAPAction: \\\"buscarBoletos\\\"\" -d \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><soapenv:Envelope xmlns:soapenv=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\" xmlns:cred=\\\"urn:CredisisBoletoInterface\\\"><soapenv:Header/><soapenv:Body><cred:buscarBoletos><BoletosRequest><periodo><dataInicio></dataInicio><dataFim></dataFim></periodo></BoletosRequest></cred:buscarBoletos></soapenv:Body></soapenv:Envelope>\""
+      },
+      "response": [],
+      "isReusableReference": true,
+      "sourceRequestId": "17273021-cbd86760-356f-4430-a2a7-9ce582226f13",
+      "sourceCollection": "17273021-2156d912-ce63-4b16-8eaf-211269ebf612",
+      "sourceFolder": null,
+      "overrides": null
+    },
+    {
+      "name": "buscarBoletos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "de11c555-19f1-4193-80ae-0e81dc820a87",
+            "exec": [
+              "if (pm.response) {\r",
+              "    try {\r",
+              "        const responseText = pm.response.text();\r",
+              "        const jsonData = xml2Json(responseText);\r",
+              "        \r",
+              "        let titulosRaiz = jsonData[\"SOAP-ENV:Envelope\"][\"SOAP-ENV:Body\"][\"ns1:buscarBoletosResponse\"][\"boleto\"][\"titulos\"];\r",
+              "        \r",
+              "        if (titulosRaiz && titulosRaiz.item) {\r",
+              "            let lista = Array.isArray(titulosRaiz.item) ? titulosRaiz.item : [titulosRaiz.item];\r",
+              "            \r",
+              "            // Função para formatar moeda brasileira\r",
+              "            const formatarMoeda = (valor) => {\r",
+              "                return new Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });\r",
+              "            };\r",
+              "\r",
+              "            var rows = lista.map((item, index) => {\r",
+              "                const valorFormatado = formatarMoeda(item.valor);\r",
+              "                const pdfBase64 = jsonData[\"SOAP-ENV:Envelope\"][\"SOAP-ENV:Body\"][\"ns1:buscarBoletosResponse\"][\"boleto\"][\"boleto\"] || \"\";\r",
+              "                \r",
+              "                return `\r",
+              "                    <tr style=\"border-bottom: 1px solid #eee;\">\r",
+              "                        <td style=\"padding: 12px;\">${item.dataVencimento}</td>\r",
+              "                        <td style=\"padding: 12px; font-size: 13px;\"><strong>${item.pagador.nome}</strong></td>\r",
+              "                        <td style=\"padding: 12px;\">${item.nossonumero}</td>\r",
+              "                        <td style=\"padding: 12px; color: #e74c3c;\"><strong>${valorFormatado}</strong></td>\r",
+              "                        <td style=\"padding: 12px;\">\r",
+              "                            <button onclick=\"copiarPDF('${index}')\" style=\"cursor:pointer; background:#3498db; color:white; border:none; padding:6px 10px; border-radius:4px; font-size: 12px;\">\r",
+              "                                Copiar PDF\r",
+              "                            </button>\r",
+              "                            <textarea id=\"base64_${index}\" style=\"display:none;\">data:application/pdf;base64,${pdfBase64}</textarea>\r",
+              "                        </td>\r",
+              "                    </tr>`;\r",
+              "            }).join('');\r",
+              "\r",
+              "            var template = `\r",
+              "                <div style=\"padding: 20px; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f6;\">\r",
+              "                    <h2 style=\"color: #27ae60;\">Boletos Localizados (${lista.length})</h2>\r",
+              "                    <div style=\"overflow-x: auto;\">\r",
+              "                        <table style=\"width: 100%; background: white; border-collapse: collapse; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\">\r",
+              "                            <thead>\r",
+              "                                <tr style=\"background: #27ae60; color: white; text-align: left;\">\r",
+              "                                    <th style=\"padding: 12px;\">Vencimento</th>\r",
+              "                                    <th style=\"padding: 12px;\">Devedor / Pagador</th>\r",
+              "                                    <th style=\"padding: 12px;\">Nosso Número</th>\r",
+              "                                    <th style=\"padding: 12px;\">Valor</th>\r",
+              "                                    <th style=\"padding: 12px;\">Ação</th>\r",
+              "                                </tr>\r",
+              "                            </thead>\r",
+              "                            <tbody>${rows}</tbody>\r",
+              "                        </table>\r",
+              "                    </div>\r",
+              "                </div>\r",
+              "                <script>\r",
+              "                    function copiarPDF(idx) {\r",
+              "                        const copyText = document.getElementById('base64_' + idx);\r",
+              "                        const val = copyText.value;\r",
+              "                        \r",
+              "                        const el = document.createElement('textarea');\r",
+              "                        el.value = val;\r",
+              "                        document.body.appendChild(el);\r",
+              "                        el.select();\r",
+              "                        document.execCommand('copy');\r",
+              "                        document.body.removeChild(el);\r",
+              "                        \r",
+              "                        alert('Link do PDF copiado! Cole na barra de endereços do navegador.');\r",
+              "                    }\r",
+              "                </script>\r",
+              "            `;\r",
+              "            pm.visualizer.set(template);\r",
+              "        } else {\r",
+              "            pm.visualizer.set(\"<div style='padding:20px;'><h3>Nenhum boleto encontrado no período.</h3></div>\");\r",
+              "        }\r",
+              "    } catch (e) { \r",
+              "        console.error(\"Erro no processamento do Visualizer: \" + e.message); \r",
+              "    }\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "05f178b7-edfb-43cd-a777-81a9ffb6d582",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8"
+          },
+          {
+            "key": "SOAPAction",
+            "value": "\"buscarBoletos\""
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" \r\n                  xmlns:urn=\"urn:CredisisBoletoInterface\" \r\n                  xmlns:urn1=\"urn:CredisisBoletoInterface-CredisisWebService\">\r\n   <soapenv:Header>\r\n      <urn:Chave>\r\n         <token>81eb93666c426c0dad8a23f8bd49884817bf0e081bcf38aa9193de7e5e9980fab619799074178b084eaf990019fe87b9dfed3231f384b7fd12d1b479877699af</token>\r\n         <convenio>20719</convenio>\r\n      </urn:Chave>\r\n   </soapenv:Header>\r\n   <soapenv:Body>\r\n      <urn1:buscarBoletos>\r\n         <boleto>\r\n            <periodo>\r\n               <inicio>2026-03-02</inicio>\r\n               <fim>2026-03-02</fim>\r\n               <tipo>operacao</tipo>\r\n               <nossonumero>09790005020719001952</nossonumero>\r\n            </periodo>\r\n            </boleto>\r\n      </urn1:buscarBoletos>\r\n   </soapenv:Body>\r\n</soapenv:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://credisiscobranca.com.br/v2/ws",
+          "protocol": "https",
+          "host": [
+            "credisiscobranca",
+            "com",
+            "br"
+          ],
+          "path": [
+            "v2",
+            "ws"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "buscarBoleto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "83fd4313-9a8f-4eae-87e9-43db904b2594",
+            "exec": [
+              "if (pm.response) {\r",
+              "    try {\r",
+              "        const responseText = pm.response.text();\r",
+              "        const jsonData = xml2Json(responseText);\r",
+              "        const base64Data = jsonData[\"SOAP-ENV:Envelope\"][\"SOAP-ENV:Body\"][\"ns1:buscarBoletoResponse\"][\"boleto\"][\"boleto\"];\r",
+              "        const dadosTitulo = jsonData[\"SOAP-ENV:Envelope\"][\"SOAP-ENV:Body\"][\"ns1:buscarBoletoResponse\"][\"boleto\"][\"titulos\"][\"item\"];\r",
+              "\r",
+              "        if (base64Data && dadosTitulo) {\r",
+              "            const linkBase64 = \"data:application/pdf;base64,\" + base64Data;\r",
+              "            \r",
+              "            var template = `\r",
+              "                <div style=\"padding: 20px; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f6; color: #333;\">\r",
+              "                    <h2 style=\"color: #27ae60; text-align: center;\">Detalhes do Boleto</h2>\r",
+              "                    \r",
+              "                    <div style=\"background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px;\">\r",
+              "                        <p><strong>Nosso Número:</strong> ${dadosTitulo.nossonumero}</p>\r",
+              "                        <p><strong>Valor:</strong> R$ ${dadosTitulo.valor}</p>\r",
+              "                        <p><strong>Vencimento:</strong> ${dadosTitulo.dataVencimento}</p>\r",
+              "                        \r",
+              "                        <div style=\"margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;\">\r",
+              "                            <strong>Linha Digitável:</strong><br>\r",
+              "                            <code id=\"linha-digitavel\" style=\"display:block; background:#f9f9f9; padding:8px; margin:5px 0; font-size:12px; word-break:break-all; border:1px solid #ddd;\">${dadosTitulo.linhaDigitavel}</code>\r",
+              "                            <button onclick=\"copyText('linha-digitavel')\" style=\"cursor:pointer; background:#3498db; color:white; border:none; padding:5px 10px; border-radius:3px; font-size:11px;\">📋 Copiar Linha</button>\r",
+              "                        </div>\r",
+              "                    </div>\r",
+              "\r",
+              "                    <div id=\"pix-container\" style=\"background: #e8f5e9; padding: 15px; border-radius: 8px; border: 1px solid #27ae60; text-align: center; margin-bottom: 20px;\">\r",
+              "                        <strong style=\"display: block; margin-bottom: 10px; color: #1b5e20;\">PIX - QR CODE E COPIA E COLA</strong>\r",
+              "                        <div id=\"loading-pix\" style=\"font-size: 13px; color: #666;\">Processando QR Code do PDF...</div>\r",
+              "                        \r",
+              "                        <div id=\"qr-image-area\" style=\"margin-bottom: 15px; display:none;\">\r",
+              "                            <canvas id=\"canvas-qr\" style=\"border: 5px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2);\"></canvas>\r",
+              "                        </div>\r",
+              "\r",
+              "                        <code id=\"pix-code\" style=\"display:none; background:#fff; padding:10px; display:block; word-break:break-all; border: 1px solid #ccc; font-size: 12px; text-align: left;\"></code>\r",
+              "                        <button id=\"btn-copy-pix\" style=\"display:none; width: 100%; margin-top: 10px; padding: 10px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;\">📋 Copiar Código PIX</button>\r",
+              "                    </div>\r",
+              "\r",
+              "                    <div style=\"text-align: center; margin-bottom: 20px;\">\r",
+              "                        <a href=\"${linkBase64}\" download=\"Boleto_CrediSIS_${dadosTitulo.nossonumero}.pdf\" style=\"text-decoration: none; color: white; background:#3498db; font-weight: bold; padding: 10px 20px; border-radius: 5px; display: inline-block;\">📥 Baixar Boleto PDF</a>\r",
+              "                        \r",
+              "                        <div style=\"margin-top: 15px;\">\r",
+              "                            <label style=\"font-size: 12px; color: #666; display:block; margin-bottom:5px;\">Link para visualizar no navegador:</label>\r",
+              "                            <textarea id=\"base64-link\" readonly style=\"width:100%; height:40px; font-size: 10px; color:#888; border:1px solid #ddd; padding:5px;\">${linkBase64}</textarea>\r",
+              "                            <button onclick=\"copyText('base64-link')\" style=\"margin-top:5px; cursor:pointer; background:#95a5a6; color:white; border:none; padding:5px 10px; border-radius:3px; font-size:11px;\">📋 Copiar Link de Visualização</button>\r",
+              "                        </div>\r",
+              "                    </div>\r",
+              "                </div>\r",
+              "\r",
+              "                <script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js\"></script>\r",
+              "                <script src=\"https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js\"></script>\r",
+              "\r",
+              "                <script>\r",
+              "                    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';\r",
+              "\r",
+              "                    function copyText(id) {\r",
+              "                        const element = document.getElementById(id);\r",
+              "                        const text = element.tagName === 'TEXTAREA' ? element.value : element.innerText;\r",
+              "                        navigator.clipboard.writeText(text).then(() => alert('Copiado!'));\r",
+              "                    }\r",
+              "\r",
+              "                    async function extrairEExibirPix() {\r",
+              "                        const loadingPix = document.getElementById('loading-pix');\r",
+              "                        const qrImageArea = document.getElementById('qr-image-area');\r",
+              "                        const canvasQr = document.getElementById('canvas-qr');\r",
+              "                        const pixCode = document.getElementById('pix-code');\r",
+              "                        const btnCopy = document.getElementById('btn-copy-pix');\r",
+              "\r",
+              "                        try {\r",
+              "                            const pdfData = atob(\"${base64Data}\");\r",
+              "                            const loadingTask = pdfjsLib.getDocument({ data: pdfData });\r",
+              "                            const pdf = await loadingTask.promise;\r",
+              "                            const page = await pdf.getPage(1);\r",
+              "                            \r",
+              "                            const viewport = page.getViewport({ scale: 2.0 });\r",
+              "                            const canvas = document.createElement('canvas');\r",
+              "                            const context = canvas.getContext('2d');\r",
+              "                            canvas.height = viewport.height;\r",
+              "                            canvas.width = viewport.width;\r",
+              "\r",
+              "                            await page.render({ canvasContext: context, viewport: viewport }).promise;\r",
+              "\r",
+              "                            const imageData = context.getImageData(0, 0, canvas.width, canvas.height);\r",
+              "                            const code = jsQR(imageData.data, imageData.width, imageData.height);\r",
+              "\r",
+              "                            if (code) {\r",
+              "                                loadingPix.style.display = 'none';\r",
+              "                                pixCode.innerText = code.data;\r",
+              "                                pixCode.style.display = 'block';\r",
+              "                                btnCopy.style.display = 'block';\r",
+              "\r",
+              "                                const ctxQr = canvasQr.getContext('2d');\r",
+              "                                const loc = code.location;\r",
+              "                                const padding = 10;\r",
+              "                                const width = (loc.topRightCorner.x - loc.topLeftCorner.x) + (padding * 2);\r",
+              "                                const height = (loc.bottomLeftCorner.y - loc.topLeftCorner.y) + (padding * 2);\r",
+              "                                canvasQr.width = width;\r",
+              "                                canvasQr.height = height;\r",
+              "                                ctxQr.drawImage(canvas, loc.topLeftCorner.x - padding, loc.topLeftCorner.y - padding, width, height, 0, 0, width, height);\r",
+              "                                qrImageArea.style.display = 'block';\r",
+              "\r",
+              "                                btnCopy.onclick = () => {\r",
+              "                                    navigator.clipboard.writeText(code.data);\r",
+              "                                    alert('Código PIX copiado!');\r",
+              "                                };\r",
+              "                            } else {\r",
+              "                                loadingPix.innerText = \"QR Code não detectado na página 1.\";\r",
+              "                            }\r",
+              "                        } catch (err) {\r",
+              "                            loadingPix.innerText = \"Erro ao processar: \" + err.message;\r",
+              "                        }\r",
+              "                    }\r",
+              "\r",
+              "                    extrairEExibirPix();\r",
+              "                </script>\r",
+              "            `;\r",
+              "            pm.visualizer.set(template);\r",
+              "        }\r",
+              "    } catch (e) { console.error(\"Erro no script Postman:\", e); }\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "c9db4f81-dcf8-4869-bf97-2915f9e0eb87",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "a7ae7174-5218-42d8-9281-86235f80f017",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8"
+          },
+          {
+            "key": "SOAPAction",
+            "value": "\"buscarBoleto\""
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" \n                  xmlns:urn=\"urn:CredisisBoletoInterface\" \n                  xmlns:urn1=\"urn:CredisisBoletoInterface-CredisisWebService\">\n   <soapenv:Header>\n      <urn:Chave>\n        <token>81eb93666c426c0dad8a23f8bd49884817bf0e081bcf38aa9193de7e5e9980fab619799074178b084eaf990019fe87b9dfed3231f384b7fd12d1b479877699af</token>\n         <convenio>20719</convenio>\n      </urn:Chave>\n   </soapenv:Header>\n   <soapenv:Body>\n      <urn1:buscarBoleto>\n         <boleto>\n            <idWeb>c3b55f513790ae1eca11b2201f9243ec5d1270d470ccb70d50e92633294463fd3afca09d23b409aa4d6750a870e0974bf47dd5cbbc0d825ec68f58a802273f2c</idWeb>\n            <grupoParcela>c7dc555b8ab37302ace55fd20df5b21d0e417b663e3dedbd9433b5bf5211c6145d4385c89dfbcf989ae6bfe0ee95bc72170a790db50747d61c1498ad21576200</grupoParcela>\n            <layout>carne</layout>\n            <formato>pdf</formato>\n         </boleto>\n      </urn1:buscarBoleto>\n   </soapenv:Body>\n</soapenv:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://credisiscobranca.com.br/ws",
+          "protocol": "https",
+          "host": [
+            "credisiscobranca",
+            "com",
+            "br"
+          ],
+          "path": [
+            "ws"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
